@@ -27,6 +27,9 @@ dialog{color:var(--ink);background:#11192c;border:1px solid #d2d6eb35;border-rad
 @media(max-width:900px){.planet-list{grid-template-columns:repeat(5,minmax(0,1fr))}.planet-chip{min-height:110px}.intro{grid-template-columns:1fr;gap:20px}.intro-copy{max-width:540px}.intro-copy br{display:none}.solar-section{margin-top:28px}.map-caption{margin-top:6px}.solar-map{margin-top:9px;margin-bottom:10px}}
 @media(max-width:540px){.shell{width:calc(100% - 36px)}header{padding:21px 0;gap:10px}.brand{font-size:10px;letter-spacing:.1px;gap:8px}.brand svg{width:21px;height:21px}.for-erik{display:none}.header-tools{gap:0}.motion{font-size:10px;padding:9px 11px}.intro{padding-top:34px;gap:18px}h1{font-size:37px;letter-spacing:-1px}.eyebrow{font-size:9px;letter-spacing:1.7px;line-height:1.8;margin-bottom:12px}.intro-copy{font-size:12px;line-height:1.9}.scene-heading{font-size:9px;gap:12px;align-items:flex-start}.solar-map{aspect-ratio:1000/700;margin-top:15px;margin-bottom:16px}.world{width:28px;height:28px}.solar-map .world .tooltip{font-size:10px}.planet-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.planet-chip{padding:15px 8px 13px;min-height:110px}.chip-name{font-size:12px}.chip-status{font-size:9px}.map-caption{max-width:270px;margin:0 auto 23px;font-size:10px}.closing{align-items:flex-start;flex-direction:column;gap:11px;margin-top:27px;padding:23px 0}.closing p{font-size:12px}.closing small{font-size:10px;max-width:100%}footer{font-size:9px;gap:12px}.letter{padding:29px 22px 23px}.letter-top{margin-bottom:26px}.poem{font-size:15px;line-height:1.95}.poem p{margin-bottom:24px}.letter-bottom{gap:10px}.signature{font-size:10px}.next-poem{font-size:11px}.poem.waiting{min-height:250px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.luna{--paint:radial-gradient(circle at 30% 24%,#f2f1e7,#c2c5d2 56%,#7a8299);--texture:radial-gradient(circle at 29% 32%,#6f778777 0 12%,transparent 13%),radial-gradient(circle at 65% 61%,#68728788 0 15%,transparent 16%),radial-gradient(circle at 32% 75%,#8991a277 0 9%,transparent 10%)}
+.world.moon-world{width:20px;height:20px;z-index:4}.world.moon-world .sprite{min-width:7px;min-height:7px;filter:drop-shadow(0 0 5px #dbe3ff55)}.orbit-art .moon-orbit{stroke:#dfe5ff;stroke-opacity:.25;stroke-dasharray:2 4}.planet-chip.moon-chip .chip-name:after{content:'de la Tierra';display:block;margin-top:4px;color:#a4afc9;font-size:8px;line-height:1.4}.planet-chip.moon-chip{gap:7px}
+@media(min-width:901px){.planet-list{grid-template-columns:repeat(10,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -36,7 +39,7 @@ dialog{color:var(--ink);background:#11192c;border:1px solid #d2d6eb35;border-rad
 <main>
 <section class="intro" aria-labelledby="main-title"><div><p class="eyebrow">De todos los lugares del universo</p><h1 id="main-title">Mi favorito es<br><span>coincidir contigo.</span></h1></div><p class="intro-copy">Erik, hay cosas que solo sé decirte en versos.<br> Dejé algunas entre las estrellas, <strong>para ti.</strong></p></section>
 <section class="solar-section" aria-label="Nuestro sistema solar de poemas">
-<div class="scene-heading"><p>Nuestro pequeño rincón del cosmos</p><p class="availability">3 poemas · 6 por escribir</p></div>
+<div class="scene-heading"><p>Nuestro pequeño rincón del cosmos</p><p class="availability" id="poem-count">5 poemas · 5 por escribir</p></div>
 <div class="solar-map" id="solar-map"><svg class="orbit-art" id="orbits" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <p class="map-caption">Toca un planeta o elige su nombre para descubrir lo que guarda.</p>
 <nav class="planet-list" id="planet-list" aria-label="Elegir un poema"></nav>
@@ -68,6 +71,18 @@ const POEMS = {
     ['Me gusta conocerte en las cosas pequeñas,','en lo que me cuentas, en aquello que sueñas,','y descubrir, sin tener que apresurarnos,','las muchas maneras que existen de acercarnos.'],
     ['A veces imagino tu mano junto a la mía,','salir a caminar sin planear cómo sería,','mirarte sonreír sin una pantalla de por medio','y quedarme un ratito, sin mirar cuánto me quedo.'],
     ['Erik, si Venus lleva del amor el nombre,','yo pienso en ti cuando aparece al anochecer;','porque entre todo lo que aún nos queda por vivir,','hay algo que tengo claro: quiero conocerte y seguir.']
+  ] },
+  tierra: { label: 'Tierra', next: 'luna', stanzas: [
+    ['En la Tierra hay caminos que aún no he recorrido,','ciudades y paisajes que no he conocido;','pero entre tantos lugares que podría visitar,','pienso en estar contigo y me dan ganas de llegar.'],
+    ['Hay algo de hogar en tu voz cuando me hablas,','en esa paz pequeña que dejas con tus palabras;','puedo estar en mi cuarto y, al escucharte reír,','sentir que estás cerquita, compartiendo algo de mí.'],
+    ['Quiero que lo nuestro crezca como crece un jardín,','con espacio para ti y otro poquito para mí;','ir conociendo sus flores, aprenderlo a cuidar,','y tener siempre algo nuevo que podamos sembrar.'],
+    ['Erik, de esta Tierra que nos queda por recorrer,','hay un rincón a tu lado que quisiera conocer:','ese donde alguna noche me pueda quedar dormido','y escuche tus ronquidos porque estás aquí conmigo.']
+  ] },
+  luna: { label: 'Luna', next: 'marte', stanzas: [
+    ['Si el Sol pudiera escribirle a la Luna,','le dejaría un «te quiero» en cada noche oscura;','y ella, al recoger su luz sobre el mar,','le diría en silencio: «Te vuelvo a encontrar».'],
+    ['Así te siento, aunque estés lejos de mí,','cuando tu voz atraviesa la noche hasta aquí;','y aunque hoy nuestros abrazos tengan que esperar,','siempre encuentro en tus palabras una forma de llegar.'],
+    ['Cuando miro la Luna desde mi ventana,','imagino contarte de nuevo mi mañana;','y me gusta pensar, al terminar el día,','que bajo el mismo cielo también estás, vida mía.'],
+    ['Erik, si tú eres mi Sol y yo tu Luna,','te mando un beso cuando la noche nos reúna;','y mientras llega el día de poderte abrazar,','mi cariño cruza el cielo y te vuelve a encontrar.']
   ] }
 };
 const WAITING_MESSAGE = 'Este planeta aún no sabe de nuestro amor, pero lo sabrá.';
@@ -77,6 +92,7 @@ const BODIES = [
   {id:'mercurio',label:'Mercurio',radius:100,size:2.2,angle:2.8,period:38},
   {id:'venus',label:'Venus',radius:148,size:3.2,angle:5.2,period:55},
   {id:'tierra',label:'Tierra',radius:196,size:3.5,angle:.6,period:70},
+  {id:'luna',label:'Luna',parent:'tierra',radius:31,size:1.1,angle:2.3,period:12},
   {id:'marte',label:'Marte',radius:244,size:2.8,angle:3.8,period:87},
   {id:'jupiter',label:'Júpiter',radius:292,size:5.6,angle:1.7,period:108},
   {id:'saturno',label:'Saturno',radius:340,size:4.6,angle:5.8,period:130},
@@ -91,6 +107,9 @@ const poemElement = document.getElementById('poem');
 const motion = document.getElementById('motion');
 let activeBody = 'sol', opener = null, sceneHover = false, sceneFocus = false;
 let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let moonOrbit = null;
+const poemCount = BODIES.filter(body => POEMS[body.id]).length;
+document.getElementById('poem-count').textContent = poemCount + ' poemas · ' + (BODIES.length - poemCount) + ' por escribir';
 function sprite(id){
   const outer = document.createElement('span');
   outer.className = 'sprite ' + id;
@@ -123,20 +142,28 @@ function openPoem(id,trigger){
   dialog.scrollTop=0;document.getElementById('close-dialog').focus({preventScroll:true});
 }
 for(const body of BODIES){
-  if(body.radius){
+  if(body.radius&&!body.parent){
     const ellipse=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
     for(const [key,value] of Object.entries({cx:500,cy:310,rx:body.radius,ry:body.radius*.62}))ellipse.setAttribute(key,String(value));
     orbits.append(ellipse);
+  }else if(body.parent){
+    moonOrbit=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    moonOrbit.setAttribute('class','moon-orbit');
+    moonOrbit.setAttribute('rx',String(body.radius));
+    moonOrbit.setAttribute('ry',String(body.radius*.82));
+    orbits.append(moonOrbit);
   }
   const world=document.createElement('button');world.type='button';world.className='world';
+  if(body.parent)world.classList.add('moon-world');
   world.setAttribute('aria-label',body.label+(POEMS[body.id]?' — leer poema':' — poema por escribir'));
   world.style.setProperty('--size',String(body.size));world.append(sprite(body.id));
-  const tooltip=document.createElement('span');tooltip.className='tooltip';tooltip.textContent=body.label;world.append(tooltip);
+  const tooltip=document.createElement('span');tooltip.className='tooltip';tooltip.textContent=body.parent?'Luna de la Tierra':body.label;world.append(tooltip);
   world.addEventListener('click',()=>openPoem(body.id,world));
   world.addEventListener('pointerenter',()=>{sceneHover=true;});world.addEventListener('pointerleave',()=>{sceneHover=false;});
   world.addEventListener('focus',()=>{sceneFocus=true;});world.addEventListener('blur',()=>{sceneFocus=false;});
   map.append(world);body.element=world;
   const chip=document.createElement('button');chip.type='button';chip.className='planet-chip'+(POEMS[body.id]?' available':'');
+  if(body.parent)chip.classList.add('moon-chip');
   chip.append(sprite(body.id));
   const label=document.createElement('span');label.className='chip-name';label.textContent=body.label;chip.append(label);
   const status=document.createElement('span');status.className='chip-status';status.textContent=POEMS[body.id]?'Leer poema':'Por escribir';chip.append(status);
@@ -170,6 +197,11 @@ function resizeSky(){
 window.addEventListener('resize',resizeSky);resizeSky();
 function orbitPosition(body,time){
   const angle=body.angle+time*Math.PI*2/(body.period*1000);
+  if(body.parent){
+    const parent=BODIES.find(item=>item.id===body.parent);
+    const center=orbitPosition(parent,time);
+    return {x:center.x+body.radius/10*Math.cos(angle),y:center.y+body.radius*.82/620*100*Math.sin(angle)};
+  }
   return {x:50+body.radius/10*Math.cos(angle),y:50+body.radius*.62/620*100*Math.sin(angle)};
 }
 function drawSky(time){
@@ -188,6 +220,11 @@ function render(time){
   if(!paused&&!document.hidden){starTime+=dt;if(!sceneHover&&!sceneFocus&&!dialog.open)orbitTime+=dt;}
   if(!document.hidden){
     drawSky(starTime);
+    if(moonOrbit){
+      const earth=orbitPosition(BODIES.find(body=>body.id==='tierra'),orbitTime);
+      moonOrbit.setAttribute('cx',String(earth.x*10));
+      moonOrbit.setAttribute('cy',String(earth.y*6.2));
+    }
     for(const body of BODIES){
       const position=orbitPosition(body,orbitTime);
       body.element.style.left=position.x+'%';body.element.style.top=position.y+'%';
