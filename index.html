@@ -39,7 +39,7 @@ dialog{color:var(--ink);background:#11192c;border:1px solid #d2d6eb35;border-rad
 <main>
 <section class="intro" aria-labelledby="main-title"><div><p class="eyebrow">De todos los lugares del universo</p><h1 id="main-title">Mi favorito es<br><span>coincidir contigo.</span></h1></div><p class="intro-copy">Erik, hay cosas que solo sé decirte en versos.<br> Dejé algunas entre las estrellas, <strong>para ti.</strong></p></section>
 <section class="solar-section" aria-label="Nuestro sistema solar de poemas">
-<div class="scene-heading"><p>Nuestro pequeño rincón del cosmos</p><p class="availability" id="poem-count">5 poemas · 5 por escribir</p></div>
+<div class="scene-heading"><p>Nuestro pequeño rincón del cosmos</p><p class="availability" id="poem-count">8 poemas · 2 por escribir</p></div>
 <div class="solar-map" id="solar-map"><svg class="orbit-art" id="orbits" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <p class="map-caption">Toca un planeta o elige su nombre para descubrir lo que guarda.</p>
 <nav class="planet-list" id="planet-list" aria-label="Elegir un poema"></nav>
@@ -79,10 +79,28 @@ const POEMS = {
     ['Erik, de esta Tierra que nos queda por recorrer,','hay un rincón a tu lado que quisiera conocer:','ese donde alguna noche me pueda quedar dormido','y escuche tus ronquidos porque estás aquí conmigo.']
   ] },
   luna: { label: 'Luna', next: 'marte', stanzas: [
-    ['Si el Sol pudiera escribirle a la Luna,','le dejaría un «te quiero» en cada noche oscura;','y ella, al recoger su luz sobre el mar,','le diría en silencio: «Te vuelvo a encontrar».'],
+    ['Si el Sol pudiera escribirle a la Luna,','le dejaría un "te quiero" en cada noche oscura;','y ella, al recoger su luz sobre el mar,','le diría en silencio: "Te vuelvo a encontrar".'],
     ['Así te siento, aunque estés lejos de mí,','cuando tu voz atraviesa la noche hasta aquí;','y aunque hoy nuestros abrazos tengan que esperar,','siempre encuentro en tus palabras una forma de llegar.'],
     ['Cuando miro la Luna desde mi ventana,','imagino contarte de nuevo mi mañana;','y me gusta pensar, al terminar el día,','que bajo el mismo cielo también estás, vida mía.'],
     ['Erik, si tú eres mi Sol y yo tu Luna,','te mando un beso cuando la noche nos reúna;','y mientras llega el día de poderte abrazar,','mi cariño cruza el cielo y te vuelve a encontrar.']
+  ] },
+  marte: { label: 'Marte', next: 'jupiter', stanzas: [
+    ['Marte tiene el color de mis mejillas','cuando escucho tu voz y me haces sonreír;','hay algo en la manera en que me hablas','que despierta cosas nuevas dentro de mí.'],
+    ['Querer también se parece a una aventura:','hay caminos que se aprenden al andar;','yo quiero recorrerlos con ternura,','y que podamos decirnos la verdad.'],
+    ['Como en ese mundo que empezamos juntos,','donde cada bloque encuentra su lugar,','voy dejando un pedacito de mis días','en las cosas que podemos inventar.'],
+    ['Erik, si el rojo de Marte fuera un mensaje,','le pediría que te pudiera contar','que contigo me emociona emprender el viaje,','y que quiero conocerte mucho más.']
+  ] },
+  jupiter: { label: 'Júpiter', next: 'saturno', stanzas: [
+    ['Júpiter parece enorme entre los mundos,','como esto que ha empezado a florecer;','yo lo descubro en gestos tan pequeños','como oírte reír o verte aparecer.'],
+    ['En una partida, en una charla larga,','en lo que me cuentas antes de dormir,','voy descubriendo cuánto puede alegrarme','hacerte un sitio en lo que quiero vivir.'],
+    ['En nuestro mundo, entre bloques y engranes,','me imagino algún invento despegando;','y más que conocer todos sus paisajes,','me ilusiona lo que iremos intentando.'],
+    ['Erik, quizá el cielo nos quede gigante,','y nos falte mucho por descubrir;','pero qué bonito mirar hacia adelante','y tener tantas ganas de compartir.']
+  ] },
+  saturno: { label: 'Saturno', next: 'urano', stanzas: [
+    ['Si pudiera prestarme sus anillos,','Saturno me ayudaría a dibujar','el abrazo que imagino darte un día,','cuando al fin te pueda ver llegar.'],
+    ['Por ahora lo dibujo con palabras,','con un "descansa" antes de dormir,','con las risas que cruzan nuestras llamadas','y las cosas que aún te quiero decir.'],
+    ['Como se unen los engranes de un invento,','vamos viendo qué podemos construir;','cada bloque, cada idea y cada intento','dejan algo de nosotros por ahí.'],
+    ['Erik, quiero que sigamos conociéndonos,','con paciencia y con espacio para soñar;','y que un día estos abrazos hechos versos','se conviertan en mis brazos de verdad.']
   ] }
 };
 const WAITING_MESSAGE = 'Este planeta aún no sabe de nuestro amor, pero lo sabrá.';
