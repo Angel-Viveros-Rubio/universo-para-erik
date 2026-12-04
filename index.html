@@ -30,6 +30,14 @@ dialog{color:var(--ink);background:#11192c;border:1px solid #d2d6eb35;border-rad
 .luna{--paint:radial-gradient(circle at 30% 24%,#f2f1e7,#c2c5d2 56%,#7a8299);--texture:radial-gradient(circle at 29% 32%,#6f778777 0 12%,transparent 13%),radial-gradient(circle at 65% 61%,#68728788 0 15%,transparent 16%),radial-gradient(circle at 32% 75%,#8991a277 0 9%,transparent 10%)}
 .world.moon-world{width:20px;height:20px;z-index:4}.world.moon-world .sprite{min-width:7px;min-height:7px;filter:drop-shadow(0 0 5px #dbe3ff55)}.orbit-art .moon-orbit{stroke:#dfe5ff;stroke-opacity:.25;stroke-dasharray:2 4}.planet-chip.moon-chip .chip-name:after{content:'de la Tierra';display:block;margin-top:4px;color:#a4afc9;font-size:8px;line-height:1.4}.planet-chip.moon-chip{gap:7px}
 @media(min-width:901px){.planet-list{grid-template-columns:repeat(10,minmax(0,1fr))}}
+
+/* Mundos compartidos y estrellas con mensajes: todo permanece dentro de este HTML. */
+.shared-section{margin-top:76px;padding-top:42px;border-top:1px solid var(--line)}.shared-section h2{font-weight:500;font-size:clamp(25px,3.5vw,36px);line-height:1.25;letter-spacing:-.7px;margin:0 0 15px;text-wrap:balance}.shared-intro{max-width:570px;font-size:14px;color:var(--muted);line-height:1.9;margin:0 0 28px}.shared-worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.other-world{position:relative;overflow:hidden;display:flex;align-items:center;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 50% 25%,var(--aura,#7697ac22),transparent 70%),#10182b;padding:18px 20px 26px;transition:border-color .2s,background .2s;min-width:0}.other-world:hover{border-color:#d4dafa75}.world-visual{height:157px;width:100%;display:grid;place-items:center;position:relative}.world-visual:before{content:'';position:absolute;left:50%;top:50%;width:152px;height:99px;border:1px dashed #c7d5ff29;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg)}.other-world .sprite{height:76px;width:76px;transform:translateY(var(--float,0px));filter:drop-shadow(0 0 24px var(--halo,#91e1b536))}.other-world .world-name{font-size:19px;line-height:1.4;letter-spacing:.2px;text-align:center}.other-world .world-kind{color:var(--muted);font-size:13px;line-height:1.6;text-align:center}.other-world .read-world{font-size:12px;color:var(--gold);margin-top:5px}.minecraft{--paint:radial-gradient(circle at 30% 22%,#9ee69b,#477d66 56%,#203e47);--texture:repeating-linear-gradient(0deg,#286e4933 0 14%,transparent 15% 28%);--aura:#67bf7622;--halo:#76cb6e44}.terraria{--paint:radial-gradient(circle at 30% 22%,#b7a3eb,#526a8c 56%,#28334c);--texture:radial-gradient(circle at 70% 23%,#e2e3e866 0 12%,transparent 13%);--aura:#b095f526;--halo:#baa4fc44}.blackclover{--paint:radial-gradient(circle at 30% 22%,#668d81,#253d3c 56%,#14212e);--texture:repeating-conic-gradient(#b0e7ba11 0 20deg,transparent 21deg 45deg);--aura:#6cba8f24;--halo:#7aeba344}
+.world-mark{position:absolute;inset:0;display:grid;place-items:center}.grass-block{display:block;width:38px;height:37px;background:linear-gradient(#9ddd72 0 24%,#62a951 25% 36%,#a17453 37% 72%,#80543e 73%);box-shadow:inset -7px 0 #0002,inset 0 -6px #0002;transform:rotate(-6deg);clip-path:polygon(8% 0,92% 0,100% 8%,100% 92%,92% 100%,8% 100%,0 92%,0 8%)}.pixel-tree{width:8px;height:26px;background:#ba8c59;position:relative;top:9px;box-shadow:4px 0 #865b47}.pixel-tree:before{content:'';position:absolute;width:28px;height:18px;left:-10px;top:-14px;background:#a9d183;box-shadow:-5px 5px #6f9d71,5px 5px #659c75,0 -6px #c0dda0}.clover-mark{height:44px;width:44px;fill:#bde3bf;filter:drop-shadow(0 0 6px #93ddab55)}.letter-top .grass-block{width:17px;height:17px}.letter-top .pixel-tree{scale:.4}.letter-top .clover-mark{width:19px;height:19px}
+.secret-star{position:absolute;display:grid;place-items:center;width:44px;height:44px;transform:translate(-50%,-50%);background:transparent;border:0;padding:7px;z-index:5;border-radius:50%;color:#f9dfb6;opacity:var(--glint,1);filter:drop-shadow(0 0 7px #f7cc9caa)}.secret-star svg{width:22px;height:22px;transition:scale .2s;fill:currentColor}.secret-star:hover svg,.secret-star:focus-visible svg{scale:1.25}.secret-star:hover,.secret-star:focus-visible{opacity:1;filter:drop-shadow(0 0 13px #fff0b9)}.star-dialog{width:min(510px,calc(100% - 28px));text-align:center}.star-letter{padding:54px 30px 32px;background:radial-gradient(ellipse at 50% 0%,#a16d3d28,transparent 66%)}.letter-spark{font-size:40px;color:var(--gold);display:block;line-height:1.2;margin-bottom:20px}.star-letter h2{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-weight:400;margin:0 0 24px}.star-letter p{font-size:24px;line-height:1.7;color:#f1e6db;margin:0 0 28px;text-wrap:balance}.map-caption{max-width:600px;margin-left:auto;margin-right:auto}.poem p{white-space:normal}
+@media(max-width:700px){.shared-section{margin-top:50px;padding-top:32px}.shared-worlds{gap:12px}.other-world{padding:14px 10px 22px;border-radius:15px}.world-visual{height:120px}.world-visual:before{width:103px;height:76px}.other-world .sprite{width:58px;height:58px}.other-world .world-name{font-size:15px}.other-world .world-kind{font-size:11px}.grass-block{width:29px;height:29px}.world-mark .pixel-tree{scale:.8}.clover-mark{width:34px;height:34px}.shared-intro{font-size:13px}.star-letter p{font-size:21px}.secret-star{width:38px;height:38px;padding:8px}.secret-star svg{width:19px;height:19px}}
+@media(max-width:420px){.shared-worlds{grid-template-columns:1fr}.other-world{display:grid;grid-template-columns:100px 1fr;column-gap:17px;row-gap:5px;padding:20px;align-items:center}.world-visual{grid-row:1/4;width:100px;height:104px}.other-world .world-name,.other-world .world-kind{text-align:left}.other-world .world-name{font-size:19px;align-self:end}.other-world .world-kind{font-size:12px}.other-world .read-world{text-align:left;align-self:start}.star-letter{padding:54px 24px 30px}.secret-star{width:32px;height:32px;padding:6px}}
+
 </style>
 </head>
 <body>
@@ -39,16 +47,27 @@ dialog{color:var(--ink);background:#11192c;border:1px solid #d2d6eb35;border-rad
 <main>
 <section class="intro" aria-labelledby="main-title"><div><p class="eyebrow">De todos los lugares del universo</p><h1 id="main-title">Mi favorito es<br><span>coincidir contigo.</span></h1></div><p class="intro-copy">Erik, hay cosas que solo sé decirte en versos.<br> Dejé algunas entre las estrellas, <strong>para ti.</strong></p></section>
 <section class="solar-section" aria-label="Nuestro sistema solar de poemas">
-<div class="scene-heading"><p>Nuestro pequeño rincón del cosmos</p><p class="availability" id="poem-count">8 poemas · 2 por escribir</p></div>
+<div class="scene-heading"><p>Nuestro pequeño rincón del cosmos</p><p class="availability" id="poem-count">13 poemas para ti</p></div>
 <div class="solar-map" id="solar-map"><svg class="orbit-art" id="orbits" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-<p class="map-caption">Toca un planeta o elige su nombre para descubrir lo que guarda.</p>
+<p class="map-caption">Toca un planeta para leer. Las estrellas que más brillan también guardan algo para ti.</p>
 <nav class="planet-list" id="planet-list" aria-label="Elegir un poema"></nav>
+</section>
+<section class="shared-section" aria-labelledby="shared-heading">
+<p class="eyebrow">Un poquito más allá del sistema solar</p>
+<h2 id="shared-heading">Los mundos que compartimos</h2>
+<p class="shared-intro">Tres pequeños planetas hechos de nuestras aventuras, nuestras risas y las ganas de seguir coincidiendo.</p>
+<div class="shared-worlds" id="shared-worlds"></div>
 </section>
 <div class="closing"><p>Este universo apenas empieza.<br><span>Como nosotros.</span></p><small>Con el tiempo habrá más versos y más razones para quererte.</small></div>
 </main>
 <footer><span>Para Erik, siempre ♡</span><span>Un cielo que crece contigo</span></footer>
 </div>
-<dialog id="poem-dialog" aria-labelledby="dialog-label"><article class="letter"><button class="close" id="close-dialog" type="button" aria-label="Cerrar poema" autofocus>×</button><h2 class="letter-top" id="dialog-label"><span id="dialog-planet" class="sprite sol" aria-hidden="true"><span class="surface"></span></span><span id="body-label">Sol</span></h2><div class="poem" id="poem"></div><div class="letter-bottom"><span class="signature">Con amor, para ti.</span><button class="next-poem" id="next-poem" type="button">Visitar Mercurio →</button></div></article></dialog>
+<dialog id="poem-dialog" aria-labelledby="dialog-label"><article class="letter"><button class="close" id="close-dialog" type="button" aria-label="Cerrar poema" autofocus>×</button><h2 class="letter-top" id="dialog-label"><span id="dialog-planet" class="sprite sol" aria-hidden="true"><span class="surface"></span></span><span id="body-label">Sol</span></h2><div class="poem" id="poem"></div><div class="letter-bottom"><span class="signature">Con amor, para ti.</span><button class="next-poem" id="next-poem" type="button">Visitar Mercurio</button></div></article></dialog>
+<dialog id="star-dialog" class="star-dialog" aria-labelledby="star-heading">
+<article class="star-letter"><button type="button" class="close" id="close-star" aria-label="Cerrar mensaje" autofocus>×</button>
+<span class="letter-spark" aria-hidden="true">✧</span><h2 id="star-heading">Entre tantas estrellas, tú.</h2>
+<p id="star-message"></p><button class="next-poem" type="button" id="next-star">Otra frase</button></article>
+</dialog>
 <noscript><p style="padding:24px;text-align:center">Activa JavaScript para explorar los planetas y abrir los poemas.</p></noscript>
 <script>
 'use strict';
@@ -101,7 +120,12 @@ const POEMS = {
     ['Por ahora lo dibujo con palabras,','con un "descansa" antes de dormir,','con las risas que cruzan nuestras llamadas','y las cosas que aún te quiero decir.'],
     ['Como se unen los engranes de un invento,','vamos viendo qué podemos construir;','cada bloque, cada idea y cada intento','dejan algo de nosotros por ahí.'],
     ['Erik, quiero que sigamos conociéndonos,','con paciencia y con espacio para soñar;','y que un día estos abrazos hechos versos','se conviertan en mis brazos de verdad.']
-  ] }
+  ] },
+  urano: {"label": "Urano", "next": "neptuno", "stanzas": [["Me gusta tu cuerpo, la forma de tus ojos,", "tu sonrisa apareciendo sin avisar;", "y esa risa que se escapa de tus labios", "cuando algo entre nosotros te hace disfrutar."], ["Durante el día imagino nuestra llamada,", "voy guardando cosas que te quiero contar;", "entre pendientes, ratos buenos y cansancio,", "me ilusiona el momento de escucharte hablar."], ["Y no importa cómo me haya ido ese día,", "si terminé contento o con ganas de llorar:", "tu voz me va dejando una tibieza en el pecho,", "como un rayito de sol al que me puedo acercar."], ["Si Urano fuera un rincón de nuestro cielo,", "guardaría el eco de tu risa y de tu voz;", "para que al recorrer de nuevo este universo,", "recuerdes lo bonito que me hace sentir tu amor."]]},
+  neptuno: {"label": "Neptuno", "next": "minecraft", "stanzas": [["Neptuno tiene un azul que se hace profundo,", "como esta intimidad que compartimos tú y yo;", "hay miradas que me acercan a tu mundo", "y una sonrisa que acompaña al deseo y al amor."], ["En esas fotos que nos mandamos a veces,", "me gusta descubrir tu manera de coquetear;", "y entre el deseo, los nervios y las risas,", "sentir la confianza de dejarnos mirar."], ["En videollamada sonríes y me encuentras,", "aunque entre nuestras casas quede tanto por cruzar;", "yo miro la pantalla y me descubro sonriendo,", "feliz de que otra noche nos podamos acompañar."], ["He tenido otros amores mucho más cercanos,", "y aun así contigo me siento más feliz;", "porque aunque hoy no pueda quedarme entre tus brazos,", "me haces sentir querido estando lejos de mí."]]},
+  minecraft: {"label": "Minecraft", "next": "terraria", "stanzas": [["En Minecraft las distancias son coordenadas,", "y un camino de antorchas nos puede reunir;", "me gusta que, entre tantas tierras cuadradas,", "haya un mundo que empezamos tú y yo a construir."], ["Quiero guardar diamantes en nuestros cofres,", "poner junto a la puerta una flor para ti;", "y que, al volver de explorar cualquier montaña,", "encontremos algo nuestro esperándonos ahí."], ["Entre redstone, engranes y Create Aeronautics,", "me imagino compartiendo algún vuelo contigo;", "y también disfruto esos ratos más tranquilos,", "cuando picamos piedra y escucho lo que dices."], ["Si un creeper nos sorprende y desordena los planes,", "nos quedará reírnos y volverlo a intentar;", "Erik, me gusta pensar que, bloque a bloque,", "vamos dejando recuerdos en nuestro propio lugar."]]},
+  terraria: {"label": "Terraria", "next": "blackclover", "stanzas": [["En Terraria, bajo un cielo de estrellas,", "me gusta imaginar una casa para los dos;", "un lugar con nuestros cofres y una puerta", "donde siempre haya sitio para tu voz."], ["Bajaría contigo a buscar minerales,", "pondría antorchas para iluminar el camino;", "y entre cuevas, tesoros y algún susto,", "haríamos de una noche otro recuerdo compartido."], ["Si un jefe nos devuelve hasta el comienzo,", "nos reímos, nos equipamos y volvemos a intentar;", "entre estrellas caídas y corazones de cristal,", "hasta perder se vuelve una historia que contar."], ["Erik, aunque el mapa se haga inmenso", "y nos queden mil cavernas por abrir,", "yo celebro cada rato que jugamos", "porque el mundo es más bonito junto a ti."]]},
+  blackclover: {"label": "Black Clover", "next": "sol", "stanzas": [["Cuando vemos Black Clover y empieza la aventura,", "me gusta escucharte al otro lado comentar;", "entre grimorios, caballeros y locuras,", "vamos encontrando otra historia que guardar."], ["A veces me quedo sonriendo en silencio,", "porque tu risa se mezcla con alguna escena;", "y ese ratito tan sencillo que compartimos", "hace que termine mejor la noche entera."], ["Si pudiera escribir un hechizo en un grimorio,", "guardaría la calidez que me deja tu voz;", "para abrirlo cuando quiera recordar", "lo bonito que se siente pasar tiempo los dos."], ["Y como Asta sigue adelante con sus sueños,", "yo quiero seguir aprendiendo a cuidar lo de aquí;", "con paciencia, con cariño y ganas de encontrarnos,", "porque mi magia favorita es verte sonreír."]]}
 };
 const WAITING_MESSAGE = 'Este planeta aún no sabe de nuestro amor, pero lo sabrá.';
 // Radios, tamaños y velocidades son artísticos para mantener la escena clara y cómoda.
@@ -115,24 +139,43 @@ const BODIES = [
   {id:'jupiter',label:'Júpiter',radius:292,size:5.6,angle:1.7,period:108},
   {id:'saturno',label:'Saturno',radius:340,size:4.6,angle:5.8,period:130},
   {id:'urano',label:'Urano',radius:388,size:3.8,angle:4.3,period:152},
-  {id:'neptuno',label:'Neptuno',radius:436,size:3.8,angle:.1,period:180}
+  {id:'neptuno',label:'Neptuno',radius:436,size:3.8,angle:.1,period:180},
+  {id:'minecraft',label:'Minecraft',region:'shared'},
+  {id:'terraria',label:'Terraria',region:'shared'},
+  {id:'blackclover',label:'Black Clover',region:'shared'}
 ];
 const map = document.getElementById('solar-map');
 const list = document.getElementById('planet-list');
 const orbits = document.getElementById('orbits');
 const dialog = document.getElementById('poem-dialog');
 const poemElement = document.getElementById('poem');
+const sharedWorlds = document.getElementById('shared-worlds');
+const starDialog = document.getElementById('star-dialog');
 const motion = document.getElementById('motion');
 let activeBody = 'sol', opener = null, sceneHover = false, sceneFocus = false;
 let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let moonOrbit = null;
 const poemCount = BODIES.filter(body => POEMS[body.id]).length;
-document.getElementById('poem-count').textContent = poemCount + ' poemas · ' + (BODIES.length - poemCount) + ' por escribir';
+document.getElementById('poem-count').textContent = poemCount + ' poemas para ti';
 function sprite(id){
   const outer = document.createElement('span');
   outer.className = 'sprite ' + id;
   outer.setAttribute('aria-hidden','true');
   const surface = document.createElement('span');surface.className='surface';outer.append(surface);
+  if(['minecraft','terraria','blackclover'].includes(id)){
+    const mark=document.createElement('span');mark.className='world-mark';
+    if(id==='blackclover'){
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 50 50');svg.setAttribute('class','clover-mark');
+      for(let i=0;i<5;i++){
+        const leaf=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+        leaf.setAttribute('cx','25');leaf.setAttribute('cy','13');leaf.setAttribute('rx','7');leaf.setAttribute('ry','10');
+        leaf.setAttribute('transform','rotate('+i*72+' 25 25)');svg.append(leaf);
+      }
+      mark.append(svg);
+    }else{const icon=document.createElement('span');icon.className=id==='minecraft'?'grass-block':'pixel-tree';mark.append(icon);}
+    outer.append(mark);
+  }
   return outer;
 }
 function openPoem(id,trigger){
@@ -155,11 +198,21 @@ function openPoem(id,trigger){
     const p=document.createElement('p');p.textContent=WAITING_MESSAGE;poemElement.append(p);
   }
   const next=BODIES[(BODIES.indexOf(body)+1)%BODIES.length];
-  document.getElementById('next-poem').textContent='Visitar '+next.label+' →';
+  document.getElementById('next-poem').textContent='Visitar '+next.label;
   if(!dialog.open){dialog.showModal();document.body.classList.add('modal-open');}
   dialog.scrollTop=0;document.getElementById('close-dialog').focus({preventScroll:true});
 }
 for(const body of BODIES){
+  if(body.region==='shared'){
+    const card=document.createElement('button');card.type='button';card.className='other-world '+body.id;
+    card.setAttribute('aria-label',body.label+' — leer poema');
+    const visual=document.createElement('span');visual.className='world-visual';visual.append(sprite(body.id));
+    const label=document.createElement('span');label.className='world-name';label.textContent=body.label;
+    const kind=document.createElement('span');kind.className='world-kind';kind.textContent='Un mundo nuestro';
+    const action=document.createElement('span');action.className='read-world';action.textContent='Leer poema';
+    card.append(visual,label,kind,action);card.addEventListener('click',()=>openPoem(body.id,card));
+    sharedWorlds.append(card);body.element=card;continue;
+  }
   if(body.radius&&!body.parent){
     const ellipse=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
     for(const [key,value] of Object.entries({cx:500,cy:310,rx:body.radius,ry:body.radius*.62}))ellipse.setAttribute(key,String(value));
@@ -197,6 +250,40 @@ dialog.addEventListener('click',event=>{
 document.getElementById('next-poem').addEventListener('click',()=>{
   const index=BODIES.findIndex(item=>item.id===activeBody);openPoem(BODIES[(index+1)%BODIES.length].id);
 });
+
+const STAR_MESSAGES = [
+  'Hay días que mejoran en cuanto escucho tu voz.',
+  'Mi chancho favorito también es mi sonrisa favorita.',
+  'Qué bonito coincidir contigo, incluso a tantos kilómetros.',
+  'Me gusta la vida que vamos construyendo, bloque a bloque.',
+  'Tu risa es una de mis cosas favoritas de este mundo.',
+  'Entre tantos mundos posibles, me encanta compartir este contigo.'
+];
+const SPECIAL_STARS = [[6,12],[92,14],[6,83],[93,81],[35,5],[67,95]];
+let activeStar=0,starOpener=null;
+function openStar(index,trigger){
+  activeStar=index%STAR_MESSAGES.length;if(trigger)starOpener=trigger;
+  document.getElementById('star-message').textContent=STAR_MESSAGES[activeStar];
+  if(!starDialog.open){starDialog.showModal();document.body.classList.add('modal-open');}
+  document.getElementById('close-star').focus({preventScroll:true});
+}
+for(const [index,position] of SPECIAL_STARS.entries()){
+  const button=document.createElement('button');button.type='button';button.className='secret-star';
+  button.setAttribute('aria-label','Leer mensaje de la estrella '+(index+1));
+  button.style.left=position[0]+'%';button.style.top=position[1]+'%';
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 32 32');svg.setAttribute('aria-hidden','true');
+  const point=document.createElementNS('http://www.w3.org/2000/svg','path');point.setAttribute('d','M16 1 20 12 31 16 20 20 16 31 12 20 1 16 12 12Z');svg.append(point);button.append(svg);
+  button.addEventListener('click',()=>openStar(index,button));map.append(button);position.element=button;
+}
+document.getElementById('next-star').addEventListener('click',()=>openStar(activeStar+1));
+document.getElementById('close-star').addEventListener('click',()=>starDialog.close());
+starDialog.addEventListener('close',()=>{if(!dialog.open)document.body.classList.remove('modal-open');if(starOpener)starOpener.focus({preventScroll:true});});
+starDialog.addEventListener('click',event=>{
+  if(event.target!==starDialog)return;
+  const rect=starDialog.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)starDialog.close();
+});
+
 function updateMotion(){motion.textContent=paused?'Activar movimiento':'Pausar movimiento';motion.setAttribute('aria-pressed',String(paused));}
 motion.addEventListener('click',()=>{paused=!paused;updateMotion();});updateMotion();
 // Un único reloj mueve estrellas, órbitas y texturas. Sin descargas ni dependencias.
@@ -235,7 +322,7 @@ function drawSky(time){
 }
 function render(time){
   const dt=lastTime===null?0:Math.max(0,Math.min(time-lastTime,64));lastTime=time;
-  if(!paused&&!document.hidden){starTime+=dt;if(!sceneHover&&!sceneFocus&&!dialog.open)orbitTime+=dt;}
+  if(!paused&&!document.hidden){starTime+=dt;if(!sceneHover&&!sceneFocus&&!dialog.open&&!starDialog.open)orbitTime+=dt;}
   if(!document.hidden){
     drawSky(starTime);
     if(moonOrbit){
@@ -243,7 +330,12 @@ function render(time){
       moonOrbit.setAttribute('cx',String(earth.x*10));
       moonOrbit.setAttribute('cy',String(earth.y*6.2));
     }
+    for(const [index,position] of SPECIAL_STARS.entries())position.element.style.setProperty('--glint',String(.65+.35*(.5+.5*Math.sin(starTime*.002+index))));
     for(const body of BODIES){
+      if(body.region==='shared'){
+        body.element.style.setProperty('--float',(Math.sin(starTime*.0008+BODIES.indexOf(body))*5)+'px');
+        body.element.style.setProperty('--spin',(starTime*.002)+'deg');continue;
+      }
       const position=orbitPosition(body,orbitTime);
       body.element.style.left=position.x+'%';body.element.style.top=position.y+'%';
       body.element.style.setProperty('--spin',(starTime*.004)+'deg');
